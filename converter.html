@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Decimal Converter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar fixed-top navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Base Converter</a>
+      <div class="d-flex gap-2 ms-auto align-items-center">
+        <label class="form-check form-switch m-0">
+          <input class="form-check-input" id="themeToggle" type="checkbox">
+          <span class="form-check-label small">Dark</span>
+        </label>
+        <a class="btn btn-outline-secondary btn-sm" href="history.html">History</a>
+      </div>
+    </div>
+  </nav>
+  <hr>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card shadow">
+          <div class="card-body p-4">
+            <h3 class="mb-3 text-center">Decimal to Binary / Octal / Hex</h3>
+            <p class="text-muted text-center">Enter a decimal integer (supports negative integers).</p>
+
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-9">
+                <input id="decimalInput" type="text" class="form-control form-control-lg" placeholder="Enter decimal integer (e.g. 255 or -42)">
+              </div>
+              <div class="col-3 d-grid">
+                <button id="convertBtn" class="btn btn-primary btn-lg">Convert</button>
+              </div>
+            </div>
+
+            <div id="msg" class="mb-3"></div>
+
+            <div id="resultCard" class="row g-3" hidden>
+              <div class="col-12">
+                <div class="card p-3 bg-white shadow-sm">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="text-muted small">Decimal</div>
+                      <div id="resDecimal" class="fw-bold fs-5">0</div>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Binary (base 2)</div>
+                      <div id="resBinary" class="fw-bold fs-5">0</div>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Octal (base 8)</div>
+                      <div id="resOctal" class="fw-bold fs-5">0</div>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Hex (base 16)</div>
+                      <div id="resHex" class="fw-bold fs-5">0</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+              <button id="saveBtn" class="btn btn-success flex-grow-1">Save to History</button>
+              <button id="downloadBtn" class="btn btn-outline-info">Download CSV</button>
+              <button id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+            </div>
+
+            <p class="text-muted mt-3 small">Tip: You can paste large integers (no decimals) — the converter handles them as strings and uses BigInt where needed.</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="converter.js"></script>
+</body>
+</html>
